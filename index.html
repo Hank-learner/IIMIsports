@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a2472" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0c1e" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="IIM Indore Sports – events, fixtures, achievements, gallery, facilities and media of the sporting community at IIM Indore."
+    />
+
+    <!-- No-flash theme init: apply saved/system theme before first paint -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          var d =
+            t === "dark" ||
+            (!t && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (d) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>IIM Indore Sports</title>
+    <script type="module" crossorigin src="./assets/index-thnaq2HO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C1-mQtax.css">
+  <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
