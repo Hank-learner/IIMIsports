@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="IIM Indore Sports icon">
+  <rect width="512" height="512" rx="112" fill="#0a2472" />
+  <g fill="none" stroke-linecap="round" stroke-width="38">
+    <path d="M256 108a148 148 0 0 1 148 148" stroke="#f5b301" />
+    <path d="M404 256a148 148 0 0 1-148 148" stroke="#ec4899" />
+    <path d="M256 404a148 148 0 0 1-148-148" stroke="#0ea5a5" />
+  </g>
+  <circle cx="256" cy="256" r="62" fill="#ffffff" />
+  <text
+    x="256"
+    y="286"
+    fill="#0a2472"
+    font-family="Barlow Condensed, Arial, sans-serif"
+    font-size="82"
+    font-weight="800"
+    text-anchor="middle"
+  >
+    II
+  </text>
+</svg>

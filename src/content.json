@@ -1,0 +1,193 @@
+{
+  "institute": {
+    "name": "IIM Indore Sports",
+    "motto": "Excellence Through Sports",
+    "address": "IIM Indore, Prabandh Shikhar, Rau-Pithampur Road, Indore, MP",
+    "inventoryFormUrl": "https://forms.google.com/example-inventory-form",
+    "mapEmbedUrl": "https://maps.google.com/example"
+  },
+
+  "homeStats": [
+    {
+      "label": "Students",
+      "count": 1200
+    },
+    {
+      "label": "Sports",
+      "count": 18
+    },
+    {
+      "label": "Trophies",
+      "count": 75
+    },
+    {
+      "label": "Events Hosted",
+      "count": 42
+    }
+  ],
+
+  "programs": [
+    "PGP",
+    "IPM",
+    "EFPM",
+    "Executive MBA"
+  ],
+
+  "slides": [
+    {
+      "title": "Section Wars 2026",
+      "subtitle": "The Ultimate Battle for Glory",
+      "image": "./photos/section-wars-banner.jpg",
+      "buttonText": "View Standings",
+      "buttonLink": "/standings"
+    },
+    {
+      "title": "Dronotsav Champions",
+      "subtitle": "Celebrating Excellence",
+      "image": "./photos/dronotsav-winners.jpg",
+      "buttonText": "Read More",
+      "buttonLink": "/achievements"
+    }
+  ],
+
+  "fixtures": [
+    {
+      "sport": "Football",
+      "teamA": "Section A",
+      "teamB": "Section B",
+      "score": "2-1",
+      "date": "2026-06-05"
+    },
+    {
+      "sport": "Basketball",
+      "teamA": "Section C",
+      "teamB": "Section D",
+      "score": "67-61",
+      "date": "2026-06-06"
+    }
+  ],
+
+  "events": [
+    {
+      "title": "Dronotsav",
+      "description": "Annual inter-college sports festival.",
+      "image": "./photos/dronotsav.jpg",
+      "color": "gold"
+    },
+    {
+      "title": "Section Wars",
+      "description": "Competitive sports league among student sections.",
+      "image": "./photos/sectionwars.jpg",
+      "color": "brand"
+    }
+  ],
+
+  "achievements": [
+    {
+      "year": 2026,
+      "event": "Inter-IIM Football Tournament",
+      "result": "Gold"
+    },
+    {
+      "year": 2026,
+      "event": "Dronotsav Basketball",
+      "result": "Silver"
+    }
+  ],
+
+  "medalTally": {
+    "gold": 12,
+    "silver": 9,
+    "bronze": 7
+  },
+
+  "facilities": [
+    {
+      "name": "Football Ground",
+      "description": "FIFA-standard football field.",
+      "image": "./photos/football-ground.jpg"
+    },
+    {
+      "name": "Indoor Sports Complex",
+      "description": "Badminton, Table Tennis and Gymnasium.",
+      "image": "./photos/indoor-complex.jpg"
+    }
+  ],
+
+  "videos": [
+    {
+      "title": "Section Wars Highlights",
+      "id": "ScMzIvxBSi4"
+    },
+    {
+      "title": "Dronotsav Finals",
+      "id": "XyZ123AbCdE"
+    }
+  ],
+
+  "reels": [
+    {
+      "title": "Football Final",
+      "url": "https://www.instagram.com/reel/ABC123/"
+    },
+    {
+      "title": "Victory Celebration",
+      "url": "https://www.instagram.com/reel/XYZ456/"
+    }
+  ],
+
+  "gallery": [
+    {
+      "title": "Football Finals",
+      "image": "./photos/gallery-football.jpg"
+    },
+    {
+      "title": "Basketball Championship",
+      "image": "./photos/gallery-basketball.jpg"
+    }
+  ],
+
+  "caseStudies": [
+    {
+      "title": "Building a Winning Football Team",
+      "summary": "Analysis of training methods and performance.",
+      "image": "./photos/case-football.jpg"
+    }
+  ],
+
+  "standings": [
+    {
+      "team": "Section A",
+      "played": 8,
+      "won": 6,
+      "drawn": 1,
+      "lost": 1,
+      "pts": 19,
+      "form": ["W", "W", "D", "W", "L"]
+    },
+    {
+      "team": "Section B",
+      "played": 8,
+      "won": 5,
+      "drawn": 2,
+      "lost": 1,
+      "pts": 17,
+      "form": ["W", "D", "W", "W", "D"]
+    }
+  ],
+
+  "news": [
+    {
+      "title": "Section Wars Begins This Weekend",
+      "date": "2026-06-01",
+      "image": "./photos/news-sectionwars.jpg",
+      "link": "/news/section-wars"
+    },
+    {
+      "title": "IIM Indore Wins Gold in Football",
+      "date": "2026-05-25",
+      "image": "./photos/news-football.jpg",
+      "link": "/news/football-gold"
+    }
+  ]
+}
