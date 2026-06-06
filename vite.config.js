@@ -12,7 +12,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['favicon.svg', 'icon.svg'],
+      includeAssets: ['sportscom-logo.png', 'sportscom-icon-192.png', 'sportscom-icon-512.png'],
       manifest: {
         name: 'IIM Indore Sports',
         short_name: 'IIMI Sports',
@@ -26,16 +26,16 @@ export default defineConfig({
         scope: './',
         icons: [
           {
-            src: 'icon.svg',
-            sizes: 'any',
-            type: 'image/svg+xml',
+            src: 'sportscom-icon-192.png',
+            sizes: '192x192',
+            type: 'image/png',
             purpose: 'any'
           },
           {
-            src: 'icon-maskable.svg',
-            sizes: 'any',
-            type: 'image/svg+xml',
-            purpose: 'maskable'
+            src: 'sportscom-icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any'
           },
         ],
       },

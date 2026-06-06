@@ -4,7 +4,7 @@ import Logo from "../components/Logo";
 export default function NotFound() {
   return (
     <div className="mx-auto flex max-w-7xl flex-col items-center px-4 py-24 text-center sm:px-6 lg:px-8">
-      <Logo className="h-16 w-16" />
+      <Logo className="h-24 w-auto rounded-xl shadow-xl shadow-brand/10" />
 
       <h1 className="mt-6 font-display text-6xl font-extrabold text-brand sm:text-7xl dark:text-gold">
         404

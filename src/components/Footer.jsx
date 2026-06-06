@@ -12,7 +12,10 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2.5">
-              <Logo className="h-10 w-10" />
+              <Logo
+                className="h-14 w-auto shrink-0 rounded-md"
+                alt=""
+              />
 
               <span className="font-display text-lg font-extrabold">
                 IIM INDORE{" "}

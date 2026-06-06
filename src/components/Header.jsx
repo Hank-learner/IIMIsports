@@ -28,9 +28,12 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-brand text-white shadow-lg">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <NavLink to="/" className="flex shrink-0 items-center gap-2.5">
-          <Logo className="h-9 w-9" />
+          <Logo
+            className="h-10 w-auto shrink-0 rounded-md sm:h-12"
+            alt=""
+          />
 
-          <span className="font-display text-lg font-extrabold uppercase leading-none tracking-wide sm:text-xl">
+          <span className="font-display text-base font-extrabold uppercase leading-none tracking-wide sm:text-xl">
             IIM Indore <span className="text-gradient">Sports</span>
           </span>
         </NavLink>
