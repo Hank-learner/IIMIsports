@@ -17,7 +17,7 @@ export default defineConfig({
         name: 'IIM Indore Sports',
         short_name: 'IIMI Sports',
         description:
-          'The official sports portal of IIM Indore – events, fixtures, achievements, gallery and more.',
+          'The official Sports Committee portal of IIM Indore with events, achievements, facilities, media, and committee information.',
         theme_color: '#0a2472',
         background_color: '#0a2472',
         display: 'standalone',

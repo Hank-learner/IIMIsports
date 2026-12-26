@@ -1,0 +1,110 @@
+{
+  "galleryCategories": [
+    "Leagues",
+    "Section Wars",
+    "Dronotsav",
+    "Panchathlon",
+    "Director's Cup",
+    "Inter-IIM",
+    "Footprints",
+    "Campus Sports"
+  ],
+  "gallery": [
+    {
+      "filename": "leagues-night-01.jpg",
+      "title": "Leagues Night Session",
+      "category": "Leagues",
+      "date": "2025-09-10"
+    },
+    {
+      "filename": "section-wars-rally-01.jpg",
+      "title": "Section Wars Rally",
+      "category": "Section Wars",
+      "date": "2025-09-04"
+    },
+    {
+      "filename": "dronotsav-kickoff-01.jpg",
+      "title": "Dronotsav Kickoff",
+      "category": "Dronotsav",
+      "date": "2025-06-29"
+    },
+    {
+      "filename": "panchathlon-energy-01.jpg",
+      "title": "Panchathlon Team Huddle",
+      "category": "Panchathlon",
+      "date": "2025-08-02"
+    },
+    {
+      "filename": "directors-cup-hero-01.jpg",
+      "title": "Director's Cup Spotlight",
+      "category": "Director's Cup",
+      "date": "2025-08-31"
+    },
+    {
+      "filename": "inter-iim-campaign-01.jpg",
+      "title": "Inter-IIM Campaign",
+      "category": "Inter-IIM",
+      "date": "2025-10-12"
+    },
+    {
+      "filename": "footprints-return-01.jpg",
+      "title": "Footprints Return to Campus",
+      "category": "Footprints",
+      "date": "2025-12-20"
+    },
+    {
+      "filename": "campus-sports-evening-01.jpg",
+      "title": "Campus Sports Evening",
+      "category": "Campus Sports",
+      "date": "2025-07-18"
+    }
+  ],
+  "videos": [
+    {
+      "title": "Leagues Launch Film",
+      "id": "M7lc1UVf-VE",
+      "date": "2025-09-15",
+      "description": "Placeholder YouTube embed slot for the season launch film."
+    },
+    {
+      "title": "Director's Cup Tournament Recap",
+      "id": "aqz-KE-bpKQ",
+      "date": "2025-09-02",
+      "description": "Replace with the official recap upload when it is available."
+    }
+  ],
+  "reels": [
+    {
+      "title": "Section Wars Matchpoint",
+      "url": "",
+      "date": "2025-09-14",
+      "description": "Instagram reel placeholder awaiting the official permalink."
+    },
+    {
+      "title": "Dronotsav Arrival Reel",
+      "url": "",
+      "date": "2025-06-29",
+      "description": "Use any public Instagram reel URL here to auto-embed it."
+    }
+  ],
+  "highlights": [
+    {
+      "title": "Inter-IIM Campaign Recap",
+      "description": "A quick look at travel, preparation, and podium moments from the contingent season.",
+      "image": "/photos/banners/inter-iim-campaign.jpg",
+      "date": "2025-10-15"
+    },
+    {
+      "title": "Director's Cup Spotlight",
+      "description": "Women's sport at the center of one of the committee's marquee campus tournaments.",
+      "image": "/photos/banners/directors-cup-highlight.jpg",
+      "date": "2025-08-31"
+    },
+    {
+      "title": "Leagues Under Lights",
+      "description": "The energy, intensity, and community around IIM Indore's biggest intra-campus competition.",
+      "image": "/photos/banners/leagues-highlight.jpg",
+      "date": "2025-09-09"
+    }
+  ]
+}

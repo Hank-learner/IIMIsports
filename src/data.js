@@ -1,57 +1,36 @@
-import content from "./content.json";
+import instituteData from "./data/institute.json";
+import achievementsData from "./data/achievements.json";
+import eventsData from "./data/events.json";
+import leaguesData from "./data/leagues.json";
+import sectionWarsData from "./data/sectionwars.json";
+import facilitiesData from "./data/facilities.json";
+import mediaData from "./data/media.json";
+import committeeData from "./data/committee.json";
+import caseStudiesData from "./data/caseStudies.json";
 
-export const navLinks = [
-  { to: "/", label: "Home" },
-  { to: "/events", label: "Events" },
-  { to: "/achievements", label: "Achievements" },
-  { to: "/gallery", label: "Gallery" },
-  { to: "/media", label: "Media" },
-  { to: "/facilities", label: "Facilities" },
-  { to: "/case-studies", label: "Case Studies" },
-];
-
-const APP_ROUTES = new Set(navLinks.map((link) => link.to));
-const ROUTE_LABELS = Object.fromEntries(
-  navLinks.map((link) => [link.to, link.label]),
+const PUBLIC_ASSET_MODULES = import.meta.glob(
+  "../public/**/*.{png,jpg,jpeg,webp,avif,svg,PNG,JPG,JPEG,WEBP,AVIF,SVG}",
+  {
+    eager: true,
+    import: "default",
+    query: "?url",
+  },
 );
-const EVENT_COLORS = ["brand", "magenta", "gold", "teal", "pink"];
-const CASE_TAGS = [
-  "Strategy",
-  "Analytics",
-  "Marketing",
-  "Governance",
-  "Economics",
-  "Turnaround",
-];
-const PROGRAM_NOTES = {
-  PGP: "Flagship MBA",
-  IPM: "Integrated Programme",
-  EFPM: "Doctoral research",
-  "Executive MBA": "For working professionals",
+
+const KNOWN_PUBLIC_ASSETS = new Map(
+  Object.entries(PUBLIC_ASSET_MODULES).map(([filePath, url]) => [
+    `/${filePath.split("../public/")[1].replace(/\\/g, "/")}`,
+    url,
+  ]),
+);
+
+const COLOR_BY_THEME = {
+  brand: ["#081b57", "#0a2472", "#12318f"],
+  gold: ["#6b3f00", "#d48e00", "#f5b301"],
+  magenta: ["#4d0b3d", "#8e0e6d", "#ec4899"],
+  teal: ["#0d4f4f", "#0ea5a5", "#7dd3fc"],
+  pink: ["#65164b", "#ec4899", "#ffd166"],
 };
-const SPORTS = [
-  "Football",
-  "Basketball",
-  "Cricket",
-  "Badminton",
-  "Table Tennis",
-  "Tennis",
-  "Volleyball",
-  "Athletics",
-  "Swimming",
-  "Hockey",
-];
-const FACILITY_BADGES = [
-  ["football", "FB"],
-  ["basketball", "BB"],
-  ["badminton", "BD"],
-  ["table tennis", "TT"],
-  ["tennis", "TN"],
-  ["cricket", "CR"],
-  ["swimming", "SW"],
-  ["indoor", "IN"],
-  ["gym", "GY"],
-];
 
 function slugify(value) {
   return String(value ?? "")
@@ -61,304 +40,598 @@ function slugify(value) {
     .replace(/^-+|-+$/g, "");
 }
 
-function safeInternalRoute(route, fallback = "/events") {
-  if (!route || typeof route !== "string") return fallback;
-  if (APP_ROUTES.has(route)) return route;
+function titleCaseFromSlug(value) {
+  return String(value ?? "")
+    .replace(/\.[^.]+$/, "")
+    .split(/[-_]+/g)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
 
-  if (route.startsWith("/achievements")) return "/achievements";
-  if (route.startsWith("/gallery")) return "/gallery";
-  if (route.startsWith("/media")) return "/media";
-  if (route.startsWith("/facilities")) return "/facilities";
-  if (route.startsWith("/case-studies")) return "/case-studies";
-  if (route.startsWith("/events")) return "/events";
-  if (route.startsWith("/news") || route.startsWith("/standings")) {
-    return "/events";
+function normalizePublicPath(value) {
+  const raw = String(value ?? "").trim();
+  if (!raw) return "";
+  if (/^(https?:|data:|blob:|mailto:|tel:|#)/i.test(raw)) return raw;
+
+  const normalized = raw
+    .replace(/\\/g, "/")
+    .replace(/^\.?\//, "/")
+    .replace(/^public\//, "/")
+    .replace(/^\/+/, "/");
+
+  return normalized.startsWith("/") ? normalized : `/${normalized}`;
+}
+
+function resolveAssetPath(value) {
+  const normalized = normalizePublicPath(value);
+  if (!normalized) return "";
+  if (/^(https?:|data:|blob:|mailto:|tel:|#)/i.test(normalized)) {
+    return normalized;
   }
-
-  return fallback;
+  return KNOWN_PUBLIC_ASSETS.get(normalized) || "";
 }
 
-function formatDate(value) {
-  if (!value) return "TBA";
-
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return String(value);
-
-  return new Intl.DateTimeFormat("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(date);
-}
-
-function capitalize(value) {
-  const text = String(value ?? "").trim();
-  if (!text) return "";
-  return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
-}
-
-function pickColor(preferred, index) {
-  return EVENT_COLORS.includes(preferred)
-    ? preferred
-    : EVENT_COLORS[index % EVENT_COLORS.length];
-}
-
-function inferSport(value) {
-  const text = String(value ?? "").toLowerCase();
-  return SPORTS.find((sport) => text.includes(sport.toLowerCase())) || "Sport";
-}
-
-function inferEventTag(name) {
-  const text = String(name ?? "").toLowerCase();
-  if (text.includes("section")) return "League";
-  if (text.includes("cup")) return "Cup";
-  if (text.includes("dronotsav")) return "Flagship";
-  return "Tournament";
-}
-
-function inferCaseTag(caseStudy, index) {
-  if (caseStudy?.tag) return caseStudy.tag;
-
-  const text = `${caseStudy?.title ?? ""} ${caseStudy?.summary ?? ""}`.toLowerCase();
-  if (text.includes("market")) return "Marketing";
-  if (text.includes("analytic") || text.includes("data")) return "Analytics";
-  if (text.includes("econom")) return "Economics";
-  if (text.includes("govern")) return "Governance";
-  if (text.includes("turnaround")) return "Turnaround";
-  return CASE_TAGS[index % CASE_TAGS.length];
-}
-
-function facilityBadge(name) {
-  const lowered = String(name ?? "").toLowerCase();
-
-  for (const [keyword, badge] of FACILITY_BADGES) {
-    if (lowered.includes(keyword)) return badge;
-  }
-
-  return String(name ?? "SP")
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
-}
-
-function routeLabel(route) {
-  return ROUTE_LABELS[route] || "Explore";
-}
-
-function parseScore(score) {
-  const match = String(score ?? "").match(/^\s*(\d+)\s*[-:]\s*(\d+)\s*$/);
-  return match ? [match[1], match[2]] : [null, null];
+function escapeXml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
 }
 
 function placeholderFor(item, width = 1200, height = 800) {
-  const seed =
-    item?.seed ||
+  const title =
+    item?.placeholderTitle ||
     item?.title ||
     item?.name ||
     item?.caption ||
+    item?.winner ||
     item?.label ||
-    item?.id ||
-    "iimi-sports";
+    "IIM Indore Sports";
+  const subtitle =
+    item?.placeholderSubtitle ||
+    item?.categoryLabel ||
+    item?.category ||
+    item?.tag ||
+    instituteData.motto;
+  const [start, mid, end] =
+    COLOR_BY_THEME[item?.placeholderTheme || item?.color || "brand"] ||
+    COLOR_BY_THEME.brand;
 
-  return `https://picsum.photos/seed/${encodeURIComponent(seed)}/${width}/${height}`;
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+      <defs>
+        <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${start}" />
+          <stop offset="55%" stop-color="${mid}" />
+          <stop offset="100%" stop-color="${end}" />
+        </linearGradient>
+      </defs>
+      <rect width="${width}" height="${height}" rx="${Math.round(
+    Math.min(width, height) * 0.06,
+  )}" fill="url(#g)" />
+      <circle cx="${Math.round(width * 0.85)}" cy="${Math.round(
+    height * 0.18,
+  )}" r="${Math.round(Math.min(width, height) * 0.16)}" fill="rgba(255,255,255,0.08)" />
+      <circle cx="${Math.round(width * 0.14)}" cy="${Math.round(
+    height * 0.82,
+  )}" r="${Math.round(Math.min(width, height) * 0.13)}" fill="rgba(255,255,255,0.08)" />
+      <text x="${Math.round(width * 0.08)}" y="${Math.round(
+    height * 0.2,
+  )}" fill="rgba(255,255,255,0.8)" font-size="${Math.round(
+    Math.max(width, height) * 0.03,
+  )}" font-family="Barlow, Arial, sans-serif" font-weight="700" letter-spacing="3">IIM INDORE SPORTS</text>
+      <text x="${Math.round(width * 0.08)}" y="${Math.round(
+    height * 0.58,
+  )}" fill="#ffffff" font-size="${Math.round(
+    Math.max(width, height) * 0.08,
+  )}" font-family="Barlow Condensed, Arial, sans-serif" font-weight="800">${escapeXml(
+    title,
+  )}</text>
+      <text x="${Math.round(width * 0.08)}" y="${Math.round(
+    height * 0.7,
+  )}" fill="rgba(255,255,255,0.84)" font-size="${Math.round(
+    Math.max(width, height) * 0.035,
+  )}" font-family="Barlow, Arial, sans-serif">${escapeXml(subtitle)}</text>
+    </svg>
+  `;
+
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
 export function imageOf(item, width = 1200, height = 800) {
-  const image = typeof item?.image === "string" ? item.image.trim() : "";
-  return image || placeholderFor(item, width, height);
+  const resolved = resolveAssetPath(item?.image);
+  return resolved || placeholderFor(item, width, height);
 }
 
 export function imageFallback(item, width = 1200, height = 800) {
   return (event) => {
-    const fallback = placeholderFor(item, width, height);
-
     if (event.currentTarget.dataset.fallbackApplied === "true") return;
-
     event.currentTarget.dataset.fallbackApplied = "true";
-    event.currentTarget.src = fallback;
+    event.currentTarget.src = placeholderFor(item, width, height);
   };
 }
 
 export const img = imageOf;
 
-const rawInstitute = content.institute ?? {};
+function formatDate(value, opts = {}) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: opts.long ? "long" : "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
+function sortByDateDesc(a, b) {
+  return String(b.date || "").localeCompare(String(a.date || ""));
+}
+
+function createCategoryLabel(value) {
+  const labels = {
+    flagship: "Flagship",
+    league: "League",
+    community: "Community",
+    women: "Women",
+    international: "International",
+    alumni: "Alumni",
+  };
+  return labels[value] || titleCaseFromSlug(value);
+}
+
+function listPublicImages(prefix) {
+  return [...KNOWN_PUBLIC_ASSETS.entries()]
+    .filter(([path]) => path.startsWith(prefix))
+    .map(([path, url]) => ({ path, url }));
+}
+
+function buildGalleryItems() {
+  const metaByFile = new Map(
+    (mediaData.gallery ?? []).map((item) => [item.filename.toLowerCase(), item]),
+  );
+  const localGalleryAssets = listPublicImages("/photos/gallery/");
+  const seen = new Set();
+
+  const localItems = localGalleryAssets.map(({ path }, index) => {
+    const filename = path.split("/").pop();
+    const meta = metaByFile.get(filename.toLowerCase());
+    seen.add(filename.toLowerCase());
+
+    return {
+      id: `gallery-local-${index + 1}`,
+      caption: meta?.title || titleCaseFromSlug(filename),
+      title: meta?.title || titleCaseFromSlug(filename),
+      category: meta?.category || "Campus Sports",
+      categoryLabel: meta?.category || "Campus Sports",
+      date: meta?.date || "",
+      image: path,
+      placeholderTheme: "brand",
+    };
+  });
+
+  const placeholderItems = (mediaData.gallery ?? [])
+    .filter((item) => !seen.has(item.filename.toLowerCase()))
+    .map((item, index) => ({
+      id: `gallery-placeholder-${index + 1}`,
+      caption: item.title,
+      title: item.title,
+      category: item.category,
+      categoryLabel: item.category,
+      date: item.date,
+      image: `/photos/gallery/${item.filename}`,
+      placeholderTheme: slugify(item.category).includes("director")
+        ? "magenta"
+        : slugify(item.category).includes("league")
+          ? "brand"
+          : "gold",
+    }));
+
+  return [...localItems, ...placeholderItems].sort(sortByDateDesc);
+}
+
+function withIds(list, mapper) {
+  return (list ?? []).map((item, index) => mapper(item, index));
+}
 
 export const institute = {
-  name: rawInstitute.name || "IIM Indore Sports",
-  motto: rawInstitute.motto || "Siddhi Moolam Prabandhanam",
-  mottoMeaning:
-    rawInstitute.mottoMeaning ||
-    "The root of all achievement is management",
-  founded: rawInstitute.founded || 1996,
-  address:
-    rawInstitute.address ||
-    "IIM Indore, Prabandh Shikhar, Rau-Pithampur Road, Indore, MP",
-  inventoryFormUrl: rawInstitute.inventoryFormUrl || "#",
-  mapsQuery:
-    rawInstitute.mapsQuery || rawInstitute.mapQuery || rawInstitute.address || "",
-  mapEmbedUrl: rawInstitute.mapEmbedUrl || "",
+  ...instituteData,
 };
 
-export const homeStats = (content.homeStats ?? []).map((item, index) => ({
+export const homeStats = instituteData.homeStats ?? [];
+export const aboutSports = instituteData.aboutSports ?? {
+  title: "About Sports at IIM Indore",
+  paragraphs: [],
+};
+export const mission = instituteData.mission ?? {
+  title: "Sports. Leadership. Community.",
+  paragraphs: [],
+};
+export const interIIM = instituteData.interIIM ?? {
+  title: "Representing Planet-I",
+  description: "",
+};
+export const footerLinks = instituteData.footerLinks ?? [];
+
+export const slides = withIds(eventsData.heroSlides, (slide, index) => ({
   id: index + 1,
-  label: item.label || `Stat ${index + 1}`,
-  value: item.value ?? item.count ?? 0,
+  title: slide.title,
+  desc: slide.subtitle,
+  tag: slide.tag,
+  section: slide.title,
+  href: slide.route,
+  image: slide.image,
+  placeholderTheme: index % 2 === 0 ? "brand" : "magenta",
 }));
 
-export const programs = (content.programs ?? []).map((program, index) => {
-  if (typeof program === "string") {
-    return {
-      code: program,
-      note: PROGRAM_NOTES[program] || "Programme",
-    };
-  }
+export const eventCategories = [
+  { id: "all", label: "All" },
+  ...withIds(eventsData.categories, (category) => ({
+    id: category.id,
+    label: category.label,
+  })).filter((category) => category.id !== "all"),
+];
 
-  return {
-    code: program.code || program.name || `Programme ${index + 1}`,
-    note: program.note || program.description || "Programme",
-  };
-});
-
-export const slides = (content.slides ?? []).map((slide, index) => {
-  const href = safeInternalRoute(
-    slide.href || slide.buttonLink,
-    index === 0 ? "/events" : "/achievements",
-  );
-
-  return {
-    id: index + 1,
-    title: slide.title || `Feature ${index + 1}`,
-    desc: slide.desc || slide.subtitle || "",
-    tag: slide.tag || slide.buttonText || "Featured",
-    section: slide.section || routeLabel(href),
-    href,
-    image: slide.image || "",
-    seed: slide.seed || slugify(slide.title || `slide-${index + 1}`),
-  };
-});
-
-export const fixtures = (content.fixtures ?? []).map((fixture, index) => {
-  const [parsedHome, parsedAway] = parseScore(fixture.score);
-  const status =
-    fixture.status || (fixture.score ? "ft" : fixture.date ? "scheduled" : "live");
-
-  return {
-    id: index + 1,
-    sport: fixture.sport || inferSport(fixture.title),
-    home: fixture.home || fixture.teamA || fixture.team1 || "Home",
-    away: fixture.away || fixture.teamB || fixture.team2 || "Away",
-    home_score: fixture.home_score ?? parsedHome,
-    away_score: fixture.away_score ?? parsedAway,
-    status,
-    minute: fixture.minute || "",
-    time: fixture.time || formatDate(fixture.date),
-    date: fixture.date || "",
-  };
-});
-
-export const events = (content.events ?? []).map((event, index) => ({
+export const events = withIds(eventsData.items, (event, index) => ({
   id: index + 1,
-  name: event.name || event.title || `Event ${index + 1}`,
-  blurb: event.blurb || event.description || "",
-  when: event.when || (event.date ? formatDate(event.date) : "Annual"),
-  tag: event.tag || inferEventTag(event.name || event.title),
-  color: pickColor(event.color, index),
+  slug: event.slug,
+  name: event.cardTitle || event.title,
+  title: event.title,
+  navLabel: event.navLabel || event.cardTitle || event.title,
+  href: event.route,
+  route: event.route,
+  queryAliases: event.queryAliases || [],
+  blurb: event.blurb,
+  tag: event.tag || createCategoryLabel(event.category),
+  category: event.category,
+  categoryLabel: createCategoryLabel(event.category),
+  color: event.color || (index % 2 === 0 ? "brand" : "magenta"),
+  when: event.when || formatDate(event.date, { long: true }),
+  date: event.date || "",
+  venue: event.venue || "",
   image: event.image || "",
-  seed: event.seed || slugify(event.name || event.title || `event-${index + 1}`),
+  overview: event.overview || [],
+  facts: event.facts || [],
+  sections: event.sections || [],
+  sports: event.sports || [],
+  rules: event.rules || [],
+  trophy: event.trophy || null,
+  gallery: (event.gallery || []).map((item, galleryIndex) => ({
+    ...item,
+    id: `${event.slug}-gallery-${galleryIndex + 1}`,
+    placeholderTheme: event.color || "brand",
+  })),
+  placeholderTheme: event.color || "brand",
 }));
 
-export const achievements = (content.achievements ?? []).map(
-  (achievement, index) => ({
+const eventBySlug = new Map(events.map((event) => [event.slug, event]));
+for (const event of events) {
+  for (const alias of event.queryAliases || []) {
+    eventBySlug.set(alias, event);
+  }
+}
+
+export function findEventBySlug(slug) {
+  return eventBySlug.get(slug) || null;
+}
+
+export const featuredEvents = events.filter((event) =>
+  ["/events/dronotsav", "/events/panchathlon", "/events/directors-cup", "/events/fantasy-premier-league"].includes(
+    event.route,
+  ),
+);
+
+export const news = withIds(eventsData.news, (item, index) => ({
+  id: index + 1,
+  title: item.title,
+  tag: item.tag,
+  featured: Boolean(item.featured),
+  href: item.href,
+  image: item.image,
+  date: formatDate(item.date, { long: true }),
+  rawDate: item.date,
+  placeholderTheme: index === 0 ? "magenta" : "brand",
+})).sort((a, b) => String(b.rawDate).localeCompare(String(a.rawDate)));
+
+export const calendarItems = withIds(eventsData.calendar, (item, index) => ({
+  id: index + 1,
+  title: item.title,
+  tag: item.tag,
+  when: item.when,
+  status: item.status,
+}));
+
+export const achievements = withIds(
+  achievementsData.tournaments,
+  (tournament, index) => ({
     id: index + 1,
-    year: achievement.year || "",
-    tournament:
-      achievement.tournament || achievement.event || achievement.title || "",
-    sport: achievement.sport || inferSport(achievement.event || achievement.title),
-    result: capitalize(achievement.result || "Gold"),
+    ...tournament,
+    total: tournament.gold + tournament.silver + tournament.bronze,
+    image: tournament.image,
+    placeholderTheme: index % 2 === 0 ? "gold" : "brand",
   }),
 );
 
-export const medalTally = Array.isArray(content.medalTally)
-  ? content.medalTally
-  : [
-      {
-        label: "Gold",
-        count: content.medalTally?.gold ?? 0,
-        color: "gold",
-      },
-      {
-        label: "Silver",
-        count: content.medalTally?.silver ?? 0,
-        color: "brand",
-      },
-      {
-        label: "Bronze",
-        count: content.medalTally?.bronze ?? 0,
-        color: "magenta",
-      },
-    ];
+export const medalTally = achievementsData.medalTally ?? [];
+export const achievementMilestones = achievementsData.milestones ?? [];
+export const achievementSeason = achievementsData.season || "";
+export const achievementOverview = achievementsData.overview || "";
 
-export const facilities = (content.facilities ?? []).map((facility, index) => ({
+export const facilities = withIds(facilitiesData.items, (facility, index) => ({
   id: index + 1,
-  name: facility.name || `Facility ${index + 1}`,
-  desc: facility.desc || facility.description || "",
-  icon: facility.icon || facilityBadge(facility.name),
-  image: facility.image || "",
-  seed:
-    facility.seed || slugify(facility.name || `facility-${index + 1}`),
+  name: facility.name,
+  desc: facility.description,
+  highlight: facility.highlight,
+  image: facility.image,
+  icon: facility.name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase(),
+  placeholderTheme: index % 2 === 0 ? "teal" : "brand",
+}));
+export const facilityOverview = facilitiesData.overviewParagraphs ?? [];
+export const facilityStoryBullets = facilitiesData.storyBullets ?? [];
+
+export const leagues = {
+  ...leaguesData,
+  champions: withIds(leaguesData.champions, (item, index) => ({
+    id: index + 1,
+    ...item,
+    image: `/photos/events/leagues-${slugify(item.sport)}.jpg`,
+    placeholderTheme: index % 3 === 0 ? "gold" : index % 3 === 1 ? "brand" : "magenta",
+  })),
+};
+
+export const sectionWars = {
+  ...sectionWarsData,
+};
+
+export const standings = withIds(sectionWarsData.leaderboard, (row, index) => ({
+  pos: index + 1,
+  team: row.team,
+  p: row.played,
+  w: row.won,
+  d: row.drawn,
+  l: row.lost,
+  pts: row.pts,
+  form: row.form || [],
 }));
 
-export const videos = (content.videos ?? []).map((video, index) => ({
-  id: video.id || `video-${index + 1}`,
-  title: video.title || `Video ${index + 1}`,
-}));
+export const galleryCategories = [
+  "All",
+  ...(mediaData.galleryCategories || []),
+];
+export const gallery = buildGalleryItems();
 
-export const reels = (content.reels ?? [])
-  .map((reel) => (typeof reel === "string" ? reel : reel.url))
-  .filter(Boolean);
+export const videos = withIds(mediaData.videos, (video, index) => ({
+  id: video.id || "",
+  key: `video-${index + 1}`,
+  title: video.title,
+  date: video.date || "",
+  description: video.description || "",
+  image: video.image || "",
+  placeholderTheme: "brand",
+})).sort(sortByDateDesc);
 
-export const gallery = (content.gallery ?? []).map((item, index) => ({
+export const reels = withIds(mediaData.reels, (reel, index) => ({
+  key: `reel-${index + 1}`,
+  title: reel.title,
+  url: reel.url || "",
+  date: reel.date || "",
+  description: reel.description || "",
+  placeholderTheme: "magenta",
+})).sort(sortByDateDesc);
+
+export const highlights = withIds(mediaData.highlights, (item, index) => ({
   id: index + 1,
-  caption: item.caption || item.title || `Gallery image ${index + 1}`,
-  image: item.image || "",
-  seed: item.seed || slugify(item.title || `gallery-${index + 1}`),
-}));
+  title: item.title,
+  description: item.description,
+  date: item.date,
+  image: item.image,
+  placeholderTheme: index % 2 === 0 ? "teal" : "gold",
+})).sort(sortByDateDesc);
 
-export const caseStudies = (content.caseStudies ?? []).map((item, index) => ({
+export const committeeMembers = withIds(
+  committeeData.members,
+  (member, index) => ({
+    id: index + 1,
+    ...member,
+    placeholderTheme: index % 2 === 0 ? "brand" : "magenta",
+  }),
+);
+export const committeeIntro = committeeData.intro || "";
+export const committeeStructure = committeeData.structure || [];
+
+export const caseStudies = withIds(caseStudiesData, (item, index) => ({
   id: index + 1,
-  title: item.title || `Case study ${index + 1}`,
-  blurb: item.blurb || item.summary || "",
-  source: item.source || "Sports Management",
-  href: item.href || item.url || "",
-  tag: inferCaseTag(item, index),
-  image: item.image || "",
-  seed: item.seed || slugify(item.title || `case-study-${index + 1}`),
+  title: item.title,
+  blurb: item.summary,
+  source: item.source,
+  tag: item.tag,
+  image: item.image,
+  href: item.href || "",
+  placeholderTheme:
+    item.tag === "Analytics"
+      ? "brand"
+      : item.tag === "Marketing"
+        ? "magenta"
+        : item.tag === "Operations"
+          ? "teal"
+          : "gold",
 }));
 
-export const standings = (content.standings ?? []).map((row, index) => ({
-  pos: row.pos || index + 1,
-  team: row.team || `Section ${index + 1}`,
-  p: row.p ?? row.played ?? 0,
-  w: row.w ?? row.won ?? 0,
-  d: row.d ?? row.drawn ?? 0,
-  l: row.l ?? row.lost ?? 0,
-  pts: row.pts ?? 0,
-  form: Array.isArray(row.form) ? row.form : [],
-}));
+export const aboutMenuLinks = [
+  {
+    label: "Mission",
+    to: "/about?section=mission",
+  },
+  {
+    label: "Facilities",
+    to: "/facilities",
+  },
+  {
+    label: "Contact",
+    to: "/contact",
+  },
+];
 
-export const news = (content.news ?? []).map((item, index) => ({
-  id: index + 1,
-  title: item.title || `News item ${index + 1}`,
-  tag: item.tag || (index === 0 ? "Featured" : "Update"),
-  featured: item.featured ?? index === 0,
-  href: safeInternalRoute(
-    item.href || item.link,
-    index === 0 ? "/events" : "/achievements",
-  ),
-  image: item.image || "",
-  date: item.date ? formatDate(item.date) : "",
-  seed: item.seed || slugify(item.title || `news-${index + 1}`),
-}));
+export const eventMenuLinks = [
+  {
+    label: "Dronotsav",
+    to: "/events/dronotsav",
+  },
+  {
+    label: "Rookie Toes",
+    to: "/events/dronotsav?section=rookie-toes",
+  },
+  {
+    label: "Panchathlon",
+    to: "/events/panchathlon",
+  },
+  {
+    label: "Director's Cup",
+    to: "/events/directors-cup",
+  },
+  {
+    label: "Fantasy Premier League",
+    to: "/events/fantasy-premier-league",
+  },
+  {
+    label: "Ind vs Europe",
+    to: "/events/india-vs-europe",
+  },
+  {
+    label: "Footprints",
+    to: "/events/footprints",
+  },
+  {
+    label: "Leagues",
+    to: "/leagues",
+  },
+  {
+    label: "Section Wars",
+    to: "/section-wars",
+  },
+];
+
+export const mediaMenuLinks = [
+  {
+    label: "Gallery",
+    to: "/gallery",
+  },
+  {
+    label: "Videos",
+    to: "/media?tab=videos",
+  },
+  {
+    label: "Reels",
+    to: "/media?tab=reels",
+  },
+];
+
+export const navTree = [
+  {
+    label: "Home",
+    to: "/",
+    matchPaths: ["/"],
+  },
+  {
+    label: "About",
+    to: "/about",
+    matchPaths: ["/about", "/facilities", "/contact", "/committee"],
+    children: aboutMenuLinks,
+  },
+  {
+    label: "Events",
+    to: "/events",
+    matchPaths: ["/events", "/leagues", "/section-wars"],
+    children: eventMenuLinks,
+  },
+  {
+    label: "Media",
+    to: "/media",
+    matchPaths: ["/media", "/gallery"],
+    children: mediaMenuLinks,
+  },
+  {
+    label: "Achievements",
+    to: "/achievements",
+    matchPaths: ["/achievements"],
+  },
+  {
+    label: "Case Studies",
+    to: "/case-studies",
+    matchPaths: ["/case-studies"],
+  },
+];
+
+export const navLinks = navTree.map(({ label, to }) => ({ label, to }));
+
+const routeMeta = {
+  "/": { label: "Home" },
+  "/about": { label: "About", parent: "/" },
+  "/committee": { label: "Committee", parent: "/about" },
+  "/contact": { label: "Contact", parent: "/about" },
+  "/facilities": { label: "Facilities", parent: "/about" },
+  "/events": { label: "Events", parent: "/" },
+  "/leagues": { label: "Leagues", parent: "/events" },
+  "/section-wars": { label: "Section Wars", parent: "/events" },
+  "/media": { label: "Media", parent: "/" },
+  "/gallery": { label: "Gallery", parent: "/media" },
+  "/achievements": { label: "Achievements", parent: "/" },
+  "/case-studies": { label: "Case Studies", parent: "/" },
+};
+
+for (const event of events) {
+  if (event.route.startsWith("/events/")) {
+    routeMeta[event.route] = {
+      label: event.title,
+      parent: "/events",
+    };
+  }
+}
+
+export function routeLabel(pathname) {
+  return routeMeta[pathname]?.label || "Explore";
+}
+
+export function breadcrumbsForPath(pathname) {
+  const trail = [];
+  let current = pathname;
+
+  if (!routeMeta[current]) {
+    return [{ label: "Home", to: "/" }];
+  }
+
+  while (current) {
+    const meta = routeMeta[current];
+    if (!meta) break;
+    trail.unshift({ label: meta.label, to: current });
+    current = meta.parent;
+  }
+
+  return trail;
+}
+
+export function isNavActive(item, pathname) {
+  if (item.to === "/") return pathname === "/";
+  return (item.matchPaths || [item.to]).some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`),
+  );
+}
+
+export function parseSectionLink(search, key = "section") {
+  const params = new URLSearchParams(search);
+  return params.get(key) || "";
+}
+
+export function formatDisplayDate(value, long = false) {
+  return formatDate(value, { long });
+}

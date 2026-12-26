@@ -1,9 +1,6 @@
 import { Link } from "react-router-dom";
-import { institute, homeStats, fixtures } from "../data";
+import { institute, homeStats } from "../data";
 import Icon from "./Icon";
-
-// Is anything live right now? Used for the pulsing "LIVE" pill.
-const liveCount = fixtures.filter((f) => f.status === "live").length;
 
 export default function Hero() {
   return (
@@ -25,31 +22,26 @@ export default function Hero() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold ring-1 ring-white/15">
               <Icon name="calendar" className="h-3.5 w-3.5" />
-              Est. {institute.founded} • Prabandh Shikhar
+              {institute.hero?.eyebrow || "Planet-I Sports Committee"}
             </span>
 
-            {liveCount > 0 && (
-              <Link
-                to="/"
-                className="inline-flex items-center gap-1.5 rounded-full bg-pink/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-pink ring-1 ring-pink/40"
-              >
-                <span className="h-2 w-2 animate-pulse rounded-full bg-pink" />
-                {liveCount} Live now
-              </Link>
-            )}
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white/80 ring-1 ring-white/15">
+              Est. {institute.founded} • Prabandh Shikhar
+            </span>
           </div>
 
           <h1 className="mt-5 text-4xl font-extrabold uppercase leading-[0.95] sm:text-6xl lg:text-7xl">
-            The Sporting Spirit of{" "}
-            <span className="text-gradient">{institute.name}</span>
+            {institute.hero?.headline || "Building Excellence Through Sport"}
           </h1>
 
           <p className="mt-5 max-w-2xl text-base text-white/80 sm:text-lg">
-            Events, fixtures, achievements, media and facilities — one home for
-            everything the contingent does on and off the pitch.
-            <span className="italic text-gold">
-              {" "}
-              "{institute.motto}"
+            {institute.hero?.subheading ||
+              "The official Sports Committee portal of IIM Indore."}{" "}
+            <span className="font-semibold text-gold">
+              {institute.motto}
+            </span>{" "}
+            <span className="text-white/65">
+              • {institute.mottoMeaning}
             </span>
           </p>
 
@@ -67,16 +59,16 @@ export default function Hero() {
             </Link>
 
             <Link
-              to="/gallery"
+              to="/about"
               className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-6 py-3 font-bold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/10"
             >
-              <Icon name="camera" className="h-4 w-4" />
-              View Gallery
+              <Icon name="users" className="h-4 w-4" />
+              About Sports
             </Link>
           </div>
         </div>
 
-        {/* Stat band — auto-fits any number of stats from content.json */}
+        {/* Stat band — auto-fits the official home stats dataset */}
         <dl className="mt-12 grid grid-cols-2 gap-3 sm:mt-14 sm:grid-cols-[repeat(auto-fit,minmax(140px,1fr))] sm:gap-4">
           {homeStats.map((s) => (
             <div

@@ -1,0 +1,98 @@
+{
+  "season": "2025-26",
+  "title": "Section Wars",
+  "description": "Section Wars channels cohort pride into a season-long points race across multiple sports. The table below is a placeholder leaderboard structure and can be replaced with the official uploaded standings as soon as they are available.",
+  "note": "Leaderboard shown as a placeholder until the latest verified standings sheet is uploaded to the project.",
+  "leaderboard": [
+    {
+      "team": "Section A",
+      "played": 9,
+      "won": 7,
+      "drawn": 1,
+      "lost": 1,
+      "pts": 22,
+      "form": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "team": "Section B",
+      "played": 9,
+      "won": 6,
+      "drawn": 2,
+      "lost": 1,
+      "pts": 20,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "team": "Section C",
+      "played": 9,
+      "won": 6,
+      "drawn": 1,
+      "lost": 2,
+      "pts": 19,
+      "form": [
+        "L",
+        "W",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "team": "Section D",
+      "played": 9,
+      "won": 5,
+      "drawn": 2,
+      "lost": 2,
+      "pts": 17,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "team": "Section E",
+      "played": 9,
+      "won": 4,
+      "drawn": 2,
+      "lost": 3,
+      "pts": 14,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "team": "Section F",
+      "played": 9,
+      "won": 3,
+      "drawn": 1,
+      "lost": 5,
+      "pts": 10,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "D",
+        "L"
+      ]
+    }
+  ]
+}

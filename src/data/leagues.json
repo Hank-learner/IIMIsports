@@ -1,0 +1,66 @@
+{
+  "title": "Leagues",
+  "description": "The largest intra-campus sporting competition at IIM Indore, bringing sections, hostels, and player groups into a season-long race for bragging rights and silverware.",
+  "champions": [
+    {
+      "sport": "Football Men",
+      "winner": "Renegades"
+    },
+    {
+      "sport": "Football Women",
+      "winner": "Ninja"
+    },
+    {
+      "sport": "Cricket Men",
+      "winner": "Matadors"
+    },
+    {
+      "sport": "Cricket Women",
+      "winner": "Galacticos"
+    },
+    {
+      "sport": "Basketball Men",
+      "winner": "Titans"
+    },
+    {
+      "sport": "Basketball Women",
+      "winner": "Ninja"
+    },
+    {
+      "sport": "Volleyball",
+      "winner": "Renegades"
+    },
+    {
+      "sport": "Throwball",
+      "winner": "Mariners"
+    },
+    {
+      "sport": "Badminton",
+      "winner": "Mariners"
+    },
+    {
+      "sport": "Table Tennis",
+      "winner": "Ninja"
+    },
+    {
+      "sport": "Tennis",
+      "winner": "Matadors"
+    },
+    {
+      "sport": "Swimming",
+      "winner": "Ninja"
+    },
+    {
+      "sport": "Chess",
+      "winner": "Mariners"
+    },
+    {
+      "sport": "Frisbee",
+      "winner": "Matadors"
+    },
+    {
+      "sport": "Snooker",
+      "winner": "Renegades"
+    }
+  ]
+}

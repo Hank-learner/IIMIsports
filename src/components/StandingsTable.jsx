@@ -1,4 +1,4 @@
-import { standings } from "../data";
+import { sectionWars, standings } from "../data";
 import Crest from "./Crest";
 
 const formColor = {
@@ -107,8 +107,10 @@ export default function StandingsTable() {
         </span>
 
         <span>
-          Pl = Played • Pts = Points • Section Wars league
+          Pl = Played • Pts = Points • Section Wars leaderboard
         </span>
+
+        {sectionWars.note && <span>{sectionWars.note}</span>}
       </div>
     </div>
   );

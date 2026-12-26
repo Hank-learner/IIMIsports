@@ -1,3 +1,5 @@
+import Breadcrumbs from "./Breadcrumbs";
+
 // Colorful gradient banner shown at the top of each inner page.
 
 export default function PageHeader({ kicker, title, subtitle }) {
@@ -12,6 +14,8 @@ export default function PageHeader({ kicker, title, subtitle }) {
         />
 
         <div className="relative">
+          <Breadcrumbs className="mb-4" />
+
           {kicker && (
             <span className="inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold ring-1 ring-white/15">
               {kicker}

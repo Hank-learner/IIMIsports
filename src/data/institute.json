@@ -1,0 +1,85 @@
+{
+  "name": "IIM Indore Sports",
+  "fullCommitteeName": "Indian Institute of Management Indore Sports Committee",
+  "motto": "Siddhi Moolam Prabandhanam",
+  "mottoMeaning": "The Root of All Achievement is Management",
+  "identityNarrative": "The institute's motto reflects the belief that management is multidimensional, interconnected, and central to meaningful achievement. Sports at IIM Indore extend that philosophy beyond the classroom through leadership, collaboration, execution, and resilience.",
+  "founded": 1996,
+  "address": "Indian Institute of Management Indore, Prabandh Shikhar, Rau-Pithampur Road, Indore, Madhya Pradesh",
+  "addressLines": [
+    "Prabandh Shikhar",
+    "Rau-Pithampur Road",
+    "Indore"
+  ],
+  "inventoryFormUrl": "#",
+  "websiteUrl": "https://iimidr.ac.in",
+  "email": "sportscom@iimidr.ac.in",
+  "instagramHandle": "@sportscom_iimi",
+  "instagramUrl": "https://www.instagram.com/sportscom_iimi/",
+  "mapsQuery": "Indian Institute of Management Indore, Prabandh Shikhar, Rau-Pithampur Road, Indore, Madhya Pradesh",
+  "mapEmbedUrl": "https://www.google.com/maps?q=Indian+Institute+of+Management+Indore,+Prabandh+Shikhar,+Rau-Pithampur+Road,+Indore,+Madhya+Pradesh&output=embed",
+  "hero": {
+    "headline": "Building Excellence Through Sport",
+    "subheading": "The official Sports Committee portal of IIM Indore.",
+    "eyebrow": "Planet-I Sports Committee"
+  },
+  "homeStats": [
+    {
+      "label": "Sports",
+      "value": "15+"
+    },
+    {
+      "label": "Students",
+      "value": "1000+"
+    },
+    {
+      "label": "Annual Events",
+      "value": "30+"
+    },
+    {
+      "label": "Inter-IIM Podiums",
+      "value": "Multiple"
+    }
+  ],
+  "aboutSports": {
+    "title": "About Sports at IIM Indore",
+    "paragraphs": [
+      "Sports at IIM Indore are an integral part of student life and leadership development. The Sports Committee promotes participation, competition, fitness, teamwork, resilience, and sportsmanship across all programmes of the institute.",
+      "Through flagship events, inter-program competitions, intra-campus leagues, and national tournaments, students develop leadership, collaboration, strategic thinking, and execution skills beyond the classroom.",
+      "The sporting ecosystem complements the institute's philosophy that management excellence extends beyond academics."
+    ]
+  },
+  "mission": {
+    "title": "Sports. Leadership. Community.",
+    "paragraphs": [
+      "The Sports Committee strives to build an inclusive and competitive sporting culture that encourages participation, excellence, discipline, teamwork, and leadership.",
+      "Through campus events, leagues, tournaments, and inter-institute competitions, the committee aims to foster holistic development and lifelong engagement with sports."
+    ]
+  },
+  "interIIM": {
+    "title": "Representing Planet-I",
+    "description": "IIM Indore teams regularly participate in prestigious tournaments including Inter-IIM events and competitions hosted by leading institutes across India. Each campaign extends the institute's culture of preparation, composure, and collective ambition."
+  },
+  "footerLinks": [
+    {
+      "label": "Events",
+      "href": "/events"
+    },
+    {
+      "label": "Facilities",
+      "href": "/facilities"
+    },
+    {
+      "label": "Achievements",
+      "href": "/achievements"
+    },
+    {
+      "label": "Gallery",
+      "href": "/gallery"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ]
+}

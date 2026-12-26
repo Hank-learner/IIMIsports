@@ -1,16 +1,15 @@
 import { Link } from "react-router-dom";
-import { navLinks, standings, events } from "../data";
+import { navLinks, standings, calendarItems } from "../data";
 import Crest from "./Crest";
 import Icon from "./Icon";
 
 // Map each nav label to an SVG icon (no emoji as structural icons).
 const navIcon = {
   Home: "home",
+  About: "users",
   Events: "trophy",
+  Media: "camera",
   Achievements: "medal",
-  Gallery: "camera",
-  Media: "play",
-  Facilities: "pin",
   "Case Studies": "book",
 };
 
@@ -82,18 +81,18 @@ export default function Sidebar() {
         {/* Upcoming events */}
         <Panel title="Upcoming">
           <ul className="space-y-2">
-            {events.slice(0, 4).map((e) => (
-              <li key={e.id}>
+            {calendarItems.slice(0, 4).map((item) => (
+              <li key={item.id}>
                 <Link
                   to="/events"
                   className="flex items-center justify-between text-sm transition hover:text-brand-600 dark:hover:text-gold"
                 >
                   <span className="font-semibold text-ink dark:text-slate-200">
-                    {e.name}
+                    {item.title}
                   </span>
 
                   <span className="text-xs text-gray-400">
-                    {e.when}
+                    {item.when}
                   </span>
                 </Link>
               </li>

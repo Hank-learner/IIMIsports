@@ -82,6 +82,65 @@ const paths = {
       <path d="M4 9h16M8 3v4M16 3v4" />
     </>
   ),
+
+  search: (
+    <>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m16 16 4.5 4.5" />
+    </>
+  ),
+
+  filter: (
+    <>
+      <path d="M4 6h16M7 12h10M10 18h4" />
+    </>
+  ),
+
+  users: (
+    <>
+      <path d="M16.5 19a4.5 4.5 0 0 0-9 0" />
+      <circle cx="12" cy="9" r="3" />
+      <path d="M19.5 19a3.5 3.5 0 0 0-3-3.46M4.5 19a3.5 3.5 0 0 1 3-3.46" />
+    </>
+  ),
+
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m4 7 8 6 8-6" />
+    </>
+  ),
+
+  instagram: (
+    <>
+      <rect x="4" y="4" width="16" height="16" rx="4" />
+      <circle cx="12" cy="12" r="3.5" />
+      <circle cx="17" cy="7" r="0.75" fill="currentColor" stroke="none" />
+    </>
+  ),
+
+  chevronDown: (
+    <path d="m6 9 6 6 6-6" />
+  ),
+
+  arrowLeft: (
+    <path d="M19 12H5m6-6-6 6 6 6" />
+  ),
+
+  close: (
+    <path d="M18 6 6 18M6 6l12 12" />
+  ),
+
+  star: (
+    <path d="m12 3 2.6 5.27 5.82.85-4.21 4.1.99 5.78L12 16.2 6.8 19l.99-5.78-4.21-4.1 5.82-.85L12 3Z" />
+  ),
+
+  building: (
+    <>
+      <path d="M4 21V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v16" />
+      <path d="M9 21v-4h6v4M8 8h1m6 0h1M8 12h1m6 0h1" />
+    </>
+  ),
 };
 
 export default function Icon({

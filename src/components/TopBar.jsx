@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { institute } from "../data";
 
 // Thin utility strip above the sticky nav: institute motto on the left,
@@ -26,12 +27,12 @@ export default function TopBar() {
             iimidr.ac.in
           </a>
 
-          <a
-            href="#"
+          <Link
+            to="/contact"
             className="hidden text-white/70 transition hover:text-white sm:inline"
           >
             Contact
-          </a>
+          </Link>
         </nav>
       </div>
     </div>

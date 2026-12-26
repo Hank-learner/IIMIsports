@@ -1,0 +1,81 @@
+{
+  "season": "2025-26",
+  "overview": "The 2025-26 season has featured podium finishes across inter-B-school and inter-institute tournaments, reinforcing IIM Indore's reputation as a consistent, multi-sport contender.",
+  "medalTally": [
+    {
+      "label": "Gold",
+      "count": 16,
+      "color": "gold"
+    },
+    {
+      "label": "Silver",
+      "count": 15,
+      "color": "brand"
+    },
+    {
+      "label": "Bronze",
+      "count": 7,
+      "color": "magenta"
+    }
+  ],
+  "tournaments": [
+    {
+      "slug": "sp-jain-sports-tournament",
+      "name": "SP Jain Sports Tournament",
+      "gold": 6,
+      "silver": 1,
+      "bronze": 3,
+      "summary": "An all-round medal haul built on depth across team and individual events.",
+      "tag": "Season Highlight",
+      "image": "/photos/achievements/sp-jain-sports-tournament.jpg"
+    },
+    {
+      "slug": "iim-lucknow-sports-tournament",
+      "name": "IIM Lucknow Sports Tournament",
+      "gold": 7,
+      "silver": 4,
+      "bronze": 0,
+      "summary": "Strong podium conversion across multiple sporting disciplines.",
+      "tag": "Away Campaign",
+      "image": "/photos/achievements/iim-lucknow-sports-tournament.jpg"
+    },
+    {
+      "slug": "inter-iim-sports",
+      "name": "Inter IIM Sports",
+      "gold": 0,
+      "silver": 2,
+      "bronze": 0,
+      "summary": "Prestige podium finishes at one of the most competitive B-school sporting stages.",
+      "tag": "Inter-IIM",
+      "image": "/photos/achievements/inter-iim-sports.jpg"
+    },
+    {
+      "slug": "lakshya-iit-indore",
+      "name": "Lakshya IIT Indore",
+      "gold": 3,
+      "silver": 8,
+      "bronze": 4,
+      "summary": "A high-volume medal campaign showcasing both resilience and consistency.",
+      "tag": "Regional Circuit",
+      "image": "/photos/achievements/lakshya-iit-indore.jpg"
+    }
+  ],
+  "milestones": [
+    {
+      "label": "Tournament podiums",
+      "value": "4"
+    },
+    {
+      "label": "Gold medals",
+      "value": "16"
+    },
+    {
+      "label": "Silver medals",
+      "value": "15"
+    },
+    {
+      "label": "Bronze medals",
+      "value": "7"
+    }
+  ]
+}

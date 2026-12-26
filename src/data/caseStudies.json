@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Moneyball",
+    "summary": "How data-led decision-making changed roster construction, resource allocation, and competitive advantage in professional sport.",
+    "source": "Sports Management",
+    "tag": "Analytics",
+    "image": "/photos/banners/moneyball.jpg"
+  },
+  {
+    "title": "IPL Franchise Economics",
+    "summary": "A look at revenue engines, fan value, media rights, sponsorship, and long-term franchise positioning in the IPL.",
+    "source": "Sports Business",
+    "tag": "Strategy",
+    "image": "/photos/banners/ipl-franchise-economics.jpg"
+  },
+  {
+    "title": "Liverpool Analytics Revolution",
+    "summary": "Recruitment, performance science, and systems thinking in the making of a modern elite football club.",
+    "source": "Football Operations",
+    "tag": "Analytics",
+    "image": "/photos/banners/liverpool-analytics-revolution.jpg"
+  },
+  {
+    "title": "Formula 1 Cost Cap Strategy",
+    "summary": "What happens when budget discipline becomes a strategic differentiator in a speed-driven sport.",
+    "source": "Motorsport Strategy",
+    "tag": "Operations",
+    "image": "/photos/banners/formula-one-cost-cap.jpg"
+  },
+  {
+    "title": "Mumbai Indians Culture",
+    "summary": "Sustained success through talent pipelines, clarity of roles, and an organizational culture built for repeat performance.",
+    "source": "Team Culture",
+    "tag": "Strategy",
+    "image": "/photos/banners/mumbai-indians-culture.jpg"
+  },
+  {
+    "title": "Red Bull Sports Branding",
+    "summary": "From content to sponsorship to owned teams, a case in building a global sports-backed brand ecosystem.",
+    "source": "Brand Architecture",
+    "tag": "Marketing",
+    "image": "/photos/banners/red-bull-sports-branding.jpg"
+  },
+  {
+    "title": "ISL Growth Strategy",
+    "summary": "League-building lessons from market creation, broadcast packaging, and fan acquisition in Indian football.",
+    "source": "League Expansion",
+    "tag": "Strategy",
+    "image": "/photos/banners/isl-growth-strategy.jpg"
+  },
+  {
+    "title": "Pro Kabaddi Expansion",
+    "summary": "Packaging a legacy Indian sport for mass entertainment through format design, media, and localized fandom.",
+    "source": "Indian Sports Business",
+    "tag": "Marketing",
+    "image": "/photos/banners/pro-kabaddi-expansion.jpg"
+  }
+]

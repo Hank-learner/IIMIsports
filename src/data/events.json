@@ -1,0 +1,529 @@
+{
+  "heroSlides": [
+    {
+      "title": "Leagues",
+      "subtitle": "The biggest intra-campus sporting competition on the IIM Indore calendar.",
+      "tag": "Intra-Campus",
+      "route": "/leagues",
+      "image": "/photos/banners/leagues.jpg"
+    },
+    {
+      "title": "Section Wars",
+      "subtitle": "A running points battle that turns section pride into an all-season sporting race.",
+      "tag": "Leaderboard",
+      "route": "/section-wars",
+      "image": "/photos/banners/section-wars.jpg"
+    },
+    {
+      "title": "Dronotsav",
+      "subtitle": "A tribute to Dronacharya and an annual sporting welcome to the new batch.",
+      "tag": "Flagship",
+      "route": "/events/dronotsav",
+      "image": "/photos/banners/dronotsav.jpg"
+    },
+    {
+      "title": "Director's Cup",
+      "subtitle": "A women-only tournament spotlighting competition, confidence, and campus community.",
+      "tag": "Women's Sport",
+      "route": "/events/directors-cup",
+      "image": "/photos/banners/directors-cup.jpg"
+    },
+    {
+      "title": "Inter-IIM Campaign",
+      "subtitle": "Tournament travel, contingent spirit, and podium ambition beyond Planet-I.",
+      "tag": "Representing Planet-I",
+      "route": "/achievements",
+      "image": "/photos/banners/inter-iim-campaign.jpg"
+    }
+  ],
+  "categories": [
+    {
+      "id": "all",
+      "label": "All"
+    },
+    {
+      "id": "flagship",
+      "label": "Flagship"
+    },
+    {
+      "id": "league",
+      "label": "League"
+    },
+    {
+      "id": "community",
+      "label": "Community"
+    },
+    {
+      "id": "women",
+      "label": "Women"
+    },
+    {
+      "id": "international",
+      "label": "International"
+    },
+    {
+      "id": "alumni",
+      "label": "Alumni"
+    }
+  ],
+  "news": [
+    {
+      "title": "Leagues season returns with multiple sports in action across campus",
+      "tag": "Season Launch",
+      "featured": true,
+      "href": "/leagues",
+      "image": "/photos/banners/leagues-news.jpg",
+      "date": "2025-09-07"
+    },
+    {
+      "title": "Director's Cup 2025 expands the women's competition spotlight on campus",
+      "tag": "Tournament",
+      "href": "/events/directors-cup",
+      "image": "/photos/banners/directors-cup-news.jpg",
+      "date": "2025-08-25"
+    },
+    {
+      "title": "Dronotsav and Rookie Toes welcome the incoming PGP batch to Planet-I sport",
+      "tag": "Flagship",
+      "href": "/events/dronotsav",
+      "image": "/photos/banners/dronotsav-news.jpg",
+      "date": "2025-06-29"
+    },
+    {
+      "title": "Inter-IIM preparation block builds momentum ahead of the external campaign",
+      "tag": "Contingent",
+      "href": "/achievements",
+      "image": "/photos/banners/inter-iim-news.jpg",
+      "date": "2025-10-05"
+    }
+  ],
+  "calendar": [
+    {
+      "title": "Dronotsav & Rookie Toes",
+      "tag": "Flagship",
+      "when": "29 June 2025",
+      "status": "Completed"
+    },
+    {
+      "title": "Panchathlon",
+      "tag": "Team Challenge",
+      "when": "August 2025",
+      "status": "Upcoming"
+    },
+    {
+      "title": "Director's Cup",
+      "tag": "Women's Tournament",
+      "when": "30-31 August 2025",
+      "status": "Upcoming"
+    },
+    {
+      "title": "Section Wars",
+      "tag": "Leaderboard",
+      "when": "Season Long",
+      "status": "Ongoing"
+    }
+  ],
+  "items": [
+    {
+      "slug": "dronotsav",
+      "title": "Dronotsav & Rookie Toes",
+      "cardTitle": "Dronotsav & Rookie Toes",
+      "navLabel": "Dronotsav",
+      "queryAliases": [
+        "rookie-toes"
+      ],
+      "route": "/events/dronotsav",
+      "category": "flagship",
+      "tag": "Flagship",
+      "color": "gold",
+      "when": "29 June 2025",
+      "date": "2025-06-29",
+      "venue": "Football Turf, IIM Indore",
+      "blurb": "A tribute to Dronacharya through faculty participation and the sporting initiation of the incoming PGP batch.",
+      "image": "/photos/events/dronotsav-rookie-toes.jpg",
+      "overview": [
+        "Dronotsav is a tribute to Dronacharya and celebrates the role of faculty members in shaping future leaders.",
+        "The event features a football exhibition match involving faculty members of IIM Indore.",
+        "Rookie Toes serves as the first sporting experience of the incoming PGP batch and introduces students to the sporting culture of Planet-I."
+      ],
+      "facts": [
+        {
+          "label": "Date",
+          "value": "29 June 2025"
+        },
+        {
+          "label": "Venue",
+          "value": "Football Turf, IIM Indore"
+        },
+        {
+          "label": "Focus",
+          "value": "Faculty tribute and batch initiation"
+        }
+      ],
+      "sections": [
+        {
+          "id": "dronotsav",
+          "title": "Dronotsav",
+          "content": [
+            "Positioned as a ceremonial sporting opener, Dronotsav foregrounds respect for mentorship and the role of faculty in shaping a high-performance learning environment.",
+            "The football exhibition format creates a memorable and highly visible celebration that blends campus warmth with competitive spirit."
+          ]
+        },
+        {
+          "id": "rookie-toes",
+          "title": "Rookie Toes",
+          "content": [
+            "Rookie Toes is designed as the first shared sporting memory for the incoming PGP batch.",
+            "It helps new students experience the culture of participation, energy, and camaraderie that defines sport at IIM Indore."
+          ]
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "Faculty exhibition atmosphere",
+          "image": "/photos/events/dronotsav-gallery-1.jpg"
+        },
+        {
+          "caption": "Incoming batch joins the sporting tradition",
+          "image": "/photos/events/dronotsav-gallery-2.jpg"
+        },
+        {
+          "caption": "Planet-I spirit on the turf",
+          "image": "/photos/events/dronotsav-gallery-3.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "panchathlon",
+      "title": "Panchathlon",
+      "cardTitle": "Panchathlon",
+      "navLabel": "Panchathlon",
+      "route": "/events/panchathlon",
+      "category": "flagship",
+      "tag": "Team Challenge",
+      "color": "teal",
+      "when": "August 2025",
+      "date": "2025-08-02",
+      "venue": "Indoor and outdoor activity zones, IIM Indore",
+      "blurb": "A five-station team challenge that rewards coordination, chemistry, agility, and composure.",
+      "image": "/photos/events/panchathlon.jpg",
+      "overview": [
+        "Panchathlon is a team-based multi-sport challenge testing coordination, teamwork and agility.",
+        "Each team fields five members, with at least one female participant required in the lineup.",
+        "The event combines pace, accuracy, and problem-solving across multiple short-format challenge stations."
+      ],
+      "facts": [
+        {
+          "label": "Team Size",
+          "value": "5 members"
+        },
+        {
+          "label": "Eligibility",
+          "value": "At least one female participant"
+        },
+        {
+          "label": "Format",
+          "value": "Five-station team challenge"
+        }
+      ],
+      "rules": [
+        {
+          "title": "Mr Greedy Spl",
+          "summary": "A quick decision-making station built around balance between risk and reward.",
+          "rules": [
+            "Teams attempt the station in sequence and must complete within the time window.",
+            "Scoring prioritizes smart risk selection over repeated low-value attempts.",
+            "Any breach of the marked play area or instructions leads to a penalty deduction."
+          ]
+        },
+        {
+          "title": "Hit Ya Miss",
+          "summary": "An accuracy round that rewards rhythm, focus, and controlled execution.",
+          "rules": [
+            "Each team gets a fixed number of attempts at the target sequence.",
+            "Players may rotate, but the full team order must be declared before the round begins.",
+            "Tie-breaks are decided by fastest successful completion."
+          ]
+        },
+        {
+          "title": "Dizzy Dunk",
+          "summary": "A coordination challenge that combines movement control with a final scoring action.",
+          "rules": [
+            "Participants must complete the movement pattern before attempting the final finish.",
+            "Only valid finishes after the full sequence are counted.",
+            "Unsafe execution or skipping a station step results in a zero-score attempt."
+          ]
+        },
+        {
+          "title": "Hula Hoop",
+          "summary": "A teamwork round based on synchronization, flow, and station discipline.",
+          "rules": [
+            "The team must keep the sequence continuous while completing the assigned objective.",
+            "Dropped equipment or broken formation resets the active attempt.",
+            "Officials may stop a run if instructions are not being followed."
+          ]
+        },
+        {
+          "title": "Ball Parking",
+          "summary": "A finishing challenge where control and placement matter more than raw speed.",
+          "rules": [
+            "Teams score by completing controlled placements into marked zones.",
+            "Balls not parked fully inside the scoring zone do not count.",
+            "Final rankings are based on score first and completion time second."
+          ]
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "Team coordination across stations",
+          "image": "/photos/events/panchathlon-gallery-1.jpg"
+        },
+        {
+          "caption": "Fast-format challenge play",
+          "image": "/photos/events/panchathlon-gallery-2.jpg"
+        },
+        {
+          "caption": "High-energy finish at the final station",
+          "image": "/photos/events/panchathlon-gallery-3.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "directors-cup",
+      "title": "Director's Cup 2025",
+      "cardTitle": "Director's Cup 2025",
+      "navLabel": "Director's Cup",
+      "route": "/events/directors-cup",
+      "category": "women",
+      "tag": "Women's Tournament",
+      "color": "magenta",
+      "when": "30-31 August 2025",
+      "date": "2025-08-30",
+      "venue": "IIM Indore courts and campus venues",
+      "blurb": "The flagship women-only sporting tournament of IIM Indore, celebrating competition and confidence.",
+      "image": "/photos/events/directors-cup.jpg",
+      "overview": [
+        "Director's Cup 2025 is the flagship women-only sporting tournament of IIM Indore.",
+        "The tournament creates a focused stage for high-intensity competition, visible participation, and campus-wide support.",
+        "This edition features Basketball, Futsal, and Badminton."
+      ],
+      "facts": [
+        {
+          "label": "Dates",
+          "value": "30-31 August 2025"
+        },
+        {
+          "label": "Sports",
+          "value": "Basketball, Futsal, Badminton"
+        },
+        {
+          "label": "Prize Pool",
+          "value": "₹63,000"
+        }
+      ],
+      "sports": [
+        "Basketball",
+        "Futsal",
+        "Badminton"
+      ],
+      "trophy": {
+        "title": "Trophy Spotlight",
+        "description": "Director's Cup is built as a statement event for women's sport on campus, pairing competitive intensity with a celebratory tournament identity."
+      },
+      "gallery": [
+        {
+          "caption": "Tournament courts set for the weekend",
+          "image": "/photos/events/directors-cup-gallery-1.jpg"
+        },
+        {
+          "caption": "Women's competition at the center of campus sport",
+          "image": "/photos/events/directors-cup-gallery-2.jpg"
+        },
+        {
+          "caption": "Podium moments and trophy ceremony",
+          "image": "/photos/events/directors-cup-gallery-3.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "fantasy-premier-league",
+      "title": "IIM Indore Fantasy Premier League",
+      "cardTitle": "Fantasy Premier League",
+      "navLabel": "Fantasy Premier League",
+      "route": "/events/fantasy-premier-league",
+      "category": "community",
+      "tag": "Campus League",
+      "color": "brand",
+      "when": "Season 2025-26",
+      "date": "2025-08-15",
+      "venue": "Fantasy Premier League platform",
+      "blurb": "SportsCom's annual FPL competition for season-long strategy, banter, and campus bragging rights.",
+      "image": "/photos/events/fantasy-premier-league.jpg",
+      "overview": [
+        "The IIM Indore Fantasy Premier League is the annual FPL competition hosted by SportsCom.",
+        "Participants compete throughout the Premier League season for campus-wide bragging rights.",
+        "It extends sports engagement beyond physical play into strategy, analytics, and week-by-week decision-making."
+      ],
+      "facts": [
+        {
+          "label": "Platform",
+          "value": "Fantasy Premier League"
+        },
+        {
+          "label": "Season",
+          "value": "2025-26"
+        },
+        {
+          "label": "Theme",
+          "value": "Strategy and consistency"
+        }
+      ],
+      "gallery": [
+        {
+          "caption": "Premier League-inspired visual identity",
+          "image": "/photos/events/fpl-gallery-1.jpg"
+        },
+        {
+          "caption": "Season-long competition and standings",
+          "image": "/photos/events/fpl-gallery-2.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "india-vs-europe",
+      "title": "India vs Europe",
+      "cardTitle": "India vs Europe",
+      "navLabel": "Ind vs Europe",
+      "route": "/events/india-vs-europe",
+      "category": "international",
+      "tag": "Exchange Event",
+      "color": "pink",
+      "when": "Exchange Term Feature",
+      "date": "2025-11-08",
+      "venue": "Campus courts and fields",
+      "blurb": "A cultural sporting exchange that brings Indian students and international exchange students together.",
+      "image": "/photos/events/india-vs-europe.jpg",
+      "overview": [
+        "India vs Europe is a cultural sporting exchange between Indian students and international exchange students.",
+        "Sports include Football, Basketball, Volleyball, and a series of fun games that encourage broad participation.",
+        "The event focuses on friendship, inclusion, and global engagement through competition."
+      ],
+      "facts": [
+        {
+          "label": "Sports",
+          "value": "Football, Basketball, Volleyball, Fun Games"
+        },
+        {
+          "label": "Theme",
+          "value": "Friendship and inclusion"
+        },
+        {
+          "label": "Audience",
+          "value": "Campus and exchange cohort"
+        }
+      ],
+      "sports": [
+        "Football",
+        "Basketball",
+        "Volleyball",
+        "Fun Games"
+      ],
+      "gallery": [
+        {
+          "caption": "Cross-cultural campus play",
+          "image": "/photos/events/india-vs-europe-gallery-1.jpg"
+        },
+        {
+          "caption": "Teams mix competition with camaraderie",
+          "image": "/photos/events/india-vs-europe-gallery-2.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "footprints",
+      "title": "Footprints",
+      "cardTitle": "Footprints",
+      "navLabel": "Footprints",
+      "route": "/events/footprints",
+      "category": "alumni",
+      "tag": "Alumni Festival",
+      "color": "gold",
+      "when": "Annual Alumni Festival",
+      "date": "2025-12-20",
+      "venue": "Across campus sporting venues",
+      "blurb": "An alumni versus students sporting festival that reconnects generations through shared competition.",
+      "image": "/photos/events/footprints.jpg",
+      "overview": [
+        "Footprints is the annual alumni versus students sporting festival at IIM Indore.",
+        "Former students return to campus to compete alongside current students, turning memory and rivalry into a shared celebration.",
+        "The event is designed around the theme of connecting generations through sport."
+      ],
+      "facts": [
+        {
+          "label": "Theme",
+          "value": "Connecting generations through sport"
+        },
+        {
+          "label": "Format",
+          "value": "Alumni vs students"
+        },
+        {
+          "label": "Sample Sports",
+          "value": "Football to Table Tennis"
+        }
+      ],
+      "sports": [
+        "Football",
+        "Cricket",
+        "Basketball",
+        "Badminton",
+        "Tennis",
+        "Table Tennis"
+      ],
+      "gallery": [
+        {
+          "caption": "Alumni return to Planet-I",
+          "image": "/photos/events/footprints-gallery-1.jpg"
+        },
+        {
+          "caption": "Competition across generations",
+          "image": "/photos/events/footprints-gallery-2.jpg"
+        },
+        {
+          "caption": "Campus reunion through sport",
+          "image": "/photos/events/footprints-gallery-3.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "leagues",
+      "title": "Leagues",
+      "cardTitle": "Leagues",
+      "navLabel": "Leagues",
+      "route": "/leagues",
+      "category": "league",
+      "tag": "Intra-Campus",
+      "color": "brand",
+      "when": "Season Long",
+      "date": "2025-09-01",
+      "venue": "Campus-wide venues",
+      "blurb": "IIM Indore's largest intra-campus sporting competition with champions across multiple sports.",
+      "image": "/photos/events/leagues.jpg"
+    },
+    {
+      "slug": "section-wars",
+      "title": "Section Wars",
+      "cardTitle": "Section Wars",
+      "navLabel": "Section Wars",
+      "route": "/section-wars",
+      "category": "league",
+      "tag": "Leaderboard",
+      "color": "magenta",
+      "when": "Season Long",
+      "date": "2025-09-05",
+      "venue": "Multiple campus venues",
+      "blurb": "A section-vs-section points race that turns every result into a table movement.",
+      "image": "/photos/events/section-wars.jpg"
+    }
+  ]
+}

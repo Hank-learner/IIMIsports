@@ -1,93 +1,48 @@
-import { fixtures } from "../data";
-import Crest from "./Crest";
+import { calendarItems } from "../data";
 import SectionTitle from "./SectionTitle";
 
-function StatusBadge({ fx }) {
-  if (fx.status === "live") {
-    return (
-      <span className="flex items-center gap-1 text-xs font-bold text-pink">
-        <span className="h-2 w-2 animate-pulse rounded-full bg-pink" />
-        LIVE {fx.minute}
-      </span>
-    );
-  }
+const statusStyle = {
+  Upcoming: "bg-gold/15 text-yellow-700 dark:text-gold",
+  Ongoing: "bg-pink/15 text-pink",
+  Completed: "bg-brand/10 text-brand dark:text-sky-200",
+};
 
-  if (fx.status === "ft") {
-    return <span className="text-xs font-bold text-gray-400">FULL TIME</span>;
-  }
-
+function CalendarCard({ item }) {
   return (
-    <span className="text-xs font-semibold text-brand-600 dark:text-gold">
-      {fx.time}
-    </span>
-  );
-}
-
-function Row({ abbr, score, played }) {
-  return (
-    <div className="flex items-center gap-2">
-      <Crest
-        abbr={abbr.replace(/\s/g, "").slice(0, 3).toUpperCase()}
-        size={26}
-      />
-
-      <span className="text-sm font-semibold text-ink dark:text-slate-200">
-        {abbr}
-      </span>
-
-      {played && (
-        <span className="ml-auto font-display text-lg font-bold text-ink dark:text-white">
-          {score}
-        </span>
-      )}
-    </div>
-  );
-}
-
-function FixtureCard({ fx }) {
-  const played = fx.status === "live" || fx.status === "ft";
-  const live = fx.status === "live";
-
-  return (
-    <div
-      className={`flex w-48 shrink-0 flex-col gap-3 rounded-xl bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:bg-surface ${
-        live
-          ? "ring-2 ring-pink/60"
-          : "ring-1 ring-gray-200 dark:ring-white/10"
-      }`}
-    >
-      <div className="flex items-center justify-between">
-        <span className="rounded bg-brand/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand dark:bg-white/10 dark:text-gold">
-          {fx.sport}
+    <article className="flex w-60 shrink-0 flex-col rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-200 transition hover:-translate-y-0.5 hover:shadow-lg dark:bg-surface dark:ring-white/10">
+      <div className="flex items-start justify-between gap-3">
+        <span className="rounded-full bg-brand/5 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-brand dark:bg-white/10 dark:text-gold">
+          {item.tag}
         </span>
 
-        <StatusBadge fx={fx} />
+        <span
+          className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${
+            statusStyle[item.status] || statusStyle.Upcoming
+          }`}
+        >
+          {item.status}
+        </span>
       </div>
 
-      <Row
-        abbr={fx.home}
-        score={fx.home_score}
-        played={played}
-      />
+      <h3 className="mt-4 font-display text-lg font-extrabold uppercase tracking-tight text-ink dark:text-white">
+        {item.title}
+      </h3>
 
-      <Row
-        abbr={fx.away}
-        score={fx.away_score}
-        played={played}
-      />
-    </div>
+      <p className="mt-2 text-sm text-gray-600 dark:text-slate-300">
+        {item.when}
+      </p>
+    </article>
   );
 }
 
-// "Match Day" strip — placed below the Featured carousel on the home page.
 export default function MatchDay() {
   return (
     <section>
-      <SectionTitle title="Match Day" accent="pink" />
+      <SectionTitle title="Season Markers" accent="pink" />
 
       <div className="scrollbar-thin snap-x-strip -mx-1 flex gap-3 overflow-x-auto px-1 pb-2">
-        {fixtures.map((fx) => (
-          <FixtureCard key={fx.id} fx={fx} />
+        {calendarItems.map((item) => (
+          <CalendarCard key={item.id} item={item} />
         ))}
       </div>
     </section>

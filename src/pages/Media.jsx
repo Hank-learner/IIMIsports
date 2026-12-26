@@ -1,40 +1,77 @@
+import { Link, useSearchParams } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
 import SectionTitle from "../components/SectionTitle";
-import { videos, reels } from "../data";
+import LightboxGallery from "../components/LightboxGallery";
+import {
+  gallery,
+  highlights,
+  imageFallback,
+  imageOf,
+  reels,
+  videos,
+} from "../data";
 
-function YouTube({ id, title }) {
+function YouTubeCard({ item }) {
+  if (!item.id) {
+    return (
+      <div className="surface p-6">
+        <p className="font-display text-xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+          {item.title}
+        </p>
+        <p className="mt-3 text-sm text-gray-600 dark:text-slate-300">
+          {item.description}
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200 dark:bg-surface dark:ring-white/10">
       <div className="embed-16x9 w-full">
         <iframe
           className="h-full w-full"
-          src={`https://www.youtube-nocookie.com/embed/${id}`}
-          title={title}
+          src={`https://www.youtube-nocookie.com/embed/${item.id}`}
+          title={item.title}
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
         />
       </div>
 
-      <p className="px-4 py-3 text-sm font-semibold text-ink dark:text-slate-100">
-        {title}
-      </p>
+      <div className="p-4">
+        <p className="font-semibold text-ink dark:text-slate-100">
+          {item.title}
+        </p>
+        <p className="mt-2 text-sm text-gray-600 dark:text-slate-300">
+          {item.description}
+        </p>
+      </div>
     </div>
   );
 }
 
-function Reel({ url }) {
-  // Instagram serves an embeddable iframe at <permalink>embed.
-  const src = url.endsWith("/")
-    ? `${url}embed`
-    : `${url}/embed`;
+function ReelCard({ item }) {
+  if (!item.url) {
+    return (
+      <div className="surface p-6">
+        <p className="font-display text-xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+          {item.title}
+        </p>
+        <p className="mt-3 text-sm text-gray-600 dark:text-slate-300">
+          {item.description}
+        </p>
+      </div>
+    );
+  }
+
+  const src = item.url.endsWith("/") ? `${item.url}embed` : `${item.url}/embed`;
 
   return (
     <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200 dark:bg-surface dark:ring-white/10">
       <iframe
         className="h-[560px] w-full"
         src={src}
-        title="Instagram reel"
+        title={item.title}
         loading="lazy"
         scrolling="no"
         allowTransparency="true"
@@ -44,52 +81,134 @@ function Reel({ url }) {
   );
 }
 
+const tabs = [
+  { id: "gallery", label: "Gallery" },
+  { id: "videos", label: "Videos" },
+  { id: "reels", label: "Reels" },
+  { id: "highlights", label: "Highlights" },
+];
+
 export default function Media() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab = tabs.find((tab) => tab.id === searchParams.get("tab"))
+    ? searchParams.get("tab")
+    : "gallery";
+  const galleryPreview = gallery.slice(0, 8);
+
   return (
     <>
       <PageHeader
-        kicker="Watch & Relive"
+        kicker="Watch and Relive"
         title="Media"
-        subtitle="Match highlights on YouTube and the best moments from our Instagram — all in one place."
+        subtitle="Tabs for gallery, videos, reels, and highlights keep the official Sports Committee media archive structured and easy to update."
       />
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-
-        {/* YouTube */}
-        <SectionTitle
-          title="Video Highlights"
-          accent="pink"
-        />
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {videos.map((v) => (
-            <YouTube
-              key={v.id}
-              id={v.id}
-              title={v.title}
-            />
+        <div className="flex flex-wrap gap-2">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setSearchParams({ tab: tab.id })}
+              className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wide transition ${
+                activeTab === tab.id
+                  ? "bg-brand text-white"
+                  : "bg-white text-gray-600 ring-1 ring-gray-200 hover:bg-gray-50 dark:bg-surface dark:text-slate-300 dark:ring-white/10 dark:hover:bg-surface-2"
+              }`}
+            >
+              {tab.label}
+            </button>
           ))}
         </div>
 
-        {/* Instagram */}
-        <div className="mt-16">
-          <SectionTitle
-            title="From Instagram"
-            accent="magenta"
-          />
+        <div className="mt-10">
+          {activeTab === "gallery" && (
+            <>
+              <SectionTitle
+                title="Gallery Preview"
+                accent="gold"
+                to="/gallery"
+                linkText="Open full gallery"
+              />
+              <LightboxGallery items={galleryPreview} />
+            </>
+          )}
 
-          <p className="mt-3 mb-6 text-sm text-gray-500 dark:text-slate-400">
-            Reels load from Instagram. Replace the placeholder links in{" "}
-            <code className="rounded bg-gray-100 px-1.5 py-0.5 text-xs dark:bg-white/10">
-              src/content.json
-            </code>{" "}
-            with real reel URLs to display them.
+          {activeTab === "videos" && (
+            <>
+              <SectionTitle title="YouTube Embeds" accent="pink" />
+              <div className="grid gap-6 md:grid-cols-2">
+                {videos.map((item) => (
+                  <YouTubeCard key={item.key} item={item} />
+                ))}
+              </div>
+            </>
+          )}
+
+          {activeTab === "reels" && (
+            <>
+              <SectionTitle title="Instagram Reels" accent="magenta" />
+              <div className="grid gap-6 sm:grid-cols-2">
+                {reels.map((item) => (
+                  <ReelCard key={item.key} item={item} />
+                ))}
+              </div>
+            </>
+          )}
+
+          {activeTab === "highlights" && (
+            <>
+              <SectionTitle title="Highlight Stories" accent="teal" />
+              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                {highlights.map((item) => (
+                  <article
+                    key={item.id}
+                    className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200 dark:bg-surface dark:ring-white/10"
+                  >
+                    <img
+                      src={imageOf(item, 480, 300)}
+                      onError={imageFallback(item, 480, 300)}
+                      alt={item.title}
+                      width={480}
+                      height={300}
+                      loading="lazy"
+                      className="aspect-[16/10] w-full object-cover"
+                    />
+
+                    <div className="p-5">
+                      <p className="text-xs font-bold uppercase tracking-wide text-brand dark:text-gold">
+                        {item.date}
+                      </p>
+                      <h3 className="mt-2 font-display text-xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+                        {item.title}
+                      </h3>
+                      <p className="mt-3 text-sm text-gray-600 dark:text-slate-300">
+                        {item.description}
+                      </p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+
+        <div className="mt-12 rounded-2xl bg-brand-gradient p-6 text-white sm:p-8">
+          <p className="font-display text-2xl font-extrabold uppercase tracking-tight">
+            Media updates are data-driven
           </p>
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {reels.map((url) => (
-              <Reel key={url} url={url} />
-            ))}
+          <p className="mt-3 max-w-3xl text-sm text-white/75">
+            Gallery metadata comes from local assets in `public/photos/gallery`,
+            while YouTube and Instagram sections can be refreshed by editing the
+            structured media data arrays.
+          </p>
+          <div className="mt-5">
+            <Link
+              to="/gallery"
+              className="inline-flex rounded-lg bg-gold px-5 py-3 text-sm font-bold text-brand transition hover:-translate-y-0.5 hover:brightness-105"
+            >
+              Open the full gallery
+            </Link>
           </div>
         </div>
       </div>

@@ -9,19 +9,27 @@ import ScrollProgress from "./components/ScrollProgress";
 import Icon from "./components/Icon";
 
 import Home from "./pages/Home";
+import About from "./pages/About";
 import Events from "./pages/Events";
+import EventDetail from "./pages/EventDetail";
+import Leagues from "./pages/Leagues";
+import SectionWars from "./pages/SectionWars";
 import Achievements from "./pages/Achievements";
 import Gallery from "./pages/Gallery";
 import Media from "./pages/Media";
 import Facilities from "./pages/Facilities";
 import CaseStudies from "./pages/CaseStudies";
+import Committee from "./pages/Committee";
+import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
 // Reset scroll position on every route change.
 function ScrollToTop() {
   const { pathname } = useLocation();
 
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return null;
 }
@@ -65,12 +73,18 @@ export default function App() {
       <div className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
           <Route path="/events" element={<Events />} />
+          <Route path="/events/:slug" element={<EventDetail />} />
+          <Route path="/leagues" element={<Leagues />} />
+          <Route path="/section-wars" element={<SectionWars />} />
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/media" element={<Media />} />
           <Route path="/facilities" element={<Facilities />} />
           <Route path="/case-studies" element={<CaseStudies />} />
+          <Route path="/committee" element={<Committee />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>

@@ -1,17 +1,7 @@
 import PageHeader from "../components/PageHeader";
 import SectionTitle from "../components/SectionTitle";
 import Reveal from "../components/Reveal";
-import Icon from "../components/Icon";
-import { achievements, medalTally } from "../data";
-
-const medalStyle = {
-  Gold:
-    "bg-gold/15 text-yellow-700 ring-gold/30 dark:text-gold",
-  Silver:
-    "bg-gray-100 text-gray-600 ring-gray-300 dark:bg-white/10 dark:text-slate-200 dark:ring-white/15",
-  Bronze:
-    "bg-magenta/10 text-magenta ring-magenta/30 dark:text-pink",
-};
+import { achievementMilestones, achievementOverview, achievementSeason, achievements, medalTally } from "../data";
 
 const tallyColor = {
   gold: "bg-gold text-brand",
@@ -23,86 +13,116 @@ export default function Achievements() {
   return (
     <>
       <PageHeader
-        kicker="Roll of Honour"
+        kicker={`Season ${achievementSeason}`}
         title="Achievements"
-        subtitle="A snapshot of the IIM Indore contingent's podium finishes across the Inter-IIM Sports Meet and inter-B-school tournaments."
+        subtitle={achievementOverview}
       />
 
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-
-        {/* Medal tally */}
         <div className="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-3 sm:gap-5">
-          {medalTally.map((m, i) => (
+          {medalTally.map((item, index) => (
             <Reveal
-              key={m.label}
-              delay={i * 90}
-              className={`rounded-2xl ${tallyColor[m.color]} p-6 text-center shadow-sm`}
+              key={item.label}
+              delay={index * 80}
+              className={`rounded-2xl ${tallyColor[item.color]} p-6 text-center shadow-sm`}
             >
               <div className="font-display text-4xl font-extrabold sm:text-5xl">
-                {m.count}
+                {item.count}
               </div>
-
               <div className="mt-1 text-sm font-bold uppercase tracking-wide opacity-80">
-                {m.label}
+                {item.label}
               </div>
             </Reveal>
           ))}
         </div>
 
-        {/* Results table */}
         <div className="mt-14">
-          <SectionTitle
-            title="Recent Results"
-            accent="gold"
-          />
+          <SectionTitle title="Tournament Cards" accent="gold" />
 
-          <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200 dark:bg-surface dark:ring-white/10">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] text-sm">
-                <thead>
-                  <tr className="bg-brand text-left text-xs uppercase tracking-wide text-white/80">
-                    <th className="px-5 py-3 font-semibold">Year</th>
-                    <th className="px-5 py-3 font-semibold">Tournament</th>
-                    <th className="px-5 py-3 font-semibold">Sport</th>
-                    <th className="px-5 py-3 font-semibold">Result</th>
-                  </tr>
-                </thead>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {achievements.map((item, index) => (
+              <Reveal
+                key={item.slug}
+                delay={(index % 2) * 90}
+                className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200 dark:bg-surface dark:ring-white/10"
+              >
+                <div className="p-6 sm:p-7">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                      <span className="rounded-full bg-brand/5 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-brand dark:bg-white/10 dark:text-gold">
+                        {item.tag}
+                      </span>
+                      <h2 className="mt-4 font-display text-2xl font-extrabold uppercase tracking-tight text-ink dark:text-white">
+                        {item.name}
+                      </h2>
+                    </div>
 
-                <tbody className="divide-y divide-gray-100 dark:divide-white/5">
-                  {achievements.map((a) => (
-                    <tr
-                      key={a.id}
-                      className="transition hover:bg-gray-50 dark:hover:bg-white/5"
-                    >
-                      <td className="px-5 py-3 font-semibold text-gray-500 dark:text-slate-400">
-                        {a.year}
-                      </td>
+                    <div className="rounded-2xl bg-gray-50 px-4 py-3 text-center ring-1 ring-gray-200 dark:bg-surface-2 dark:ring-white/10">
+                      <div className="font-display text-3xl font-extrabold text-brand dark:text-gold">
+                        {item.total}
+                      </div>
+                      <div className="text-[10px] font-bold uppercase tracking-wide text-gray-500 dark:text-slate-400">
+                        Total Medals
+                      </div>
+                    </div>
+                  </div>
 
-                      <td className="px-5 py-3 font-semibold text-ink dark:text-slate-100">
-                        {a.tournament}
-                      </td>
+                  <p className="mt-4 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
+                    {item.summary}
+                  </p>
 
-                      <td className="px-5 py-3 text-gray-600 dark:text-slate-300">
-                        {a.sport}
-                      </td>
+                  <div className="mt-5 grid grid-cols-3 gap-3">
+                    <div className="rounded-2xl bg-gold/15 p-4 text-center dark:bg-gold/10">
+                      <div className="font-display text-3xl font-extrabold text-yellow-700 dark:text-gold">
+                        {item.gold}
+                      </div>
+                      <div className="mt-1 text-[10px] font-bold uppercase tracking-wide text-yellow-700/80 dark:text-gold/90">
+                        Gold
+                      </div>
+                    </div>
 
-                      <td className="px-5 py-3">
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ring-1 ${medalStyle[a.result]}`}
-                        >
-                          <Icon
-                            name="medal"
-                            className="h-3.5 w-3.5"
-                          />
-                          {a.result}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
+                    <div className="rounded-2xl bg-brand/10 p-4 text-center dark:bg-brand/20">
+                      <div className="font-display text-3xl font-extrabold text-brand dark:text-sky-200">
+                        {item.silver}
+                      </div>
+                      <div className="mt-1 text-[10px] font-bold uppercase tracking-wide text-brand/80 dark:text-sky-200/80">
+                        Silver
+                      </div>
+                    </div>
 
-              </table>
-            </div>
+                    <div className="rounded-2xl bg-magenta/10 p-4 text-center dark:bg-magenta/20">
+                      <div className="font-display text-3xl font-extrabold text-magenta dark:text-pink">
+                        {item.bronze}
+                      </div>
+                      <div className="mt-1 text-[10px] font-bold uppercase tracking-wide text-magenta/80 dark:text-pink/80">
+                        Bronze
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-14">
+          <SectionTitle title="Achievement Milestones" accent="magenta" />
+
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {achievementMilestones.map((item, index) => (
+              <Reveal
+                key={item.label}
+                delay={index * 80}
+                className="rounded-2xl bg-brand-gradient p-6 text-white shadow-sm"
+              >
+                <div className="font-display text-4xl font-extrabold text-gold">
+                  {item.value}
+                </div>
+                <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-white/75">
+                  {item.label}
+                </p>
+              </Reveal>
+            ))}
           </div>
         </div>
       </div>

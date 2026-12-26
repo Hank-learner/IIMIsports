@@ -1,0 +1,80 @@
+{
+  "overviewTitle": "Facilities Overview",
+  "overviewParagraphs": [
+    "IIM Indore's campus supports both recreational and competitive sport through infrastructure that is woven into everyday student life. The Sports Committee operates within an environment designed for training, recovery, community play, and tournament execution.",
+    "From the sports complex and swimming pool to courts, indoor arenas, and fitness spaces, the campus enables year-round participation across team games, individual disciplines, and casual wellness routines."
+  ],
+  "storyBullets": [
+    "Sports Complex",
+    "Swimming Pool",
+    "Gymnasium",
+    "Squash Court",
+    "Tennis Courts",
+    "Basketball Courts",
+    "Volleyball Courts",
+    "Football Facilities",
+    "Indoor Sports Areas"
+  ],
+  "items": [
+    {
+      "name": "Football Turf",
+      "description": "The focal point for Dronotsav, practice sessions, and campus football fixtures.",
+      "highlight": "Match-day venue",
+      "image": "/photos/facilities/football-turf.jpg"
+    },
+    {
+      "name": "Cricket Ground",
+      "description": "An open outdoor space for net practice, intra-campus cricket, and festival matches.",
+      "highlight": "Outdoor team sport",
+      "image": "/photos/facilities/cricket-ground.jpg"
+    },
+    {
+      "name": "Basketball Courts",
+      "description": "High-energy training courts for practice blocks, league games, and tournament evenings.",
+      "highlight": "Fast-paced competition",
+      "image": "/photos/facilities/basketball-courts.jpg"
+    },
+    {
+      "name": "Volleyball Courts",
+      "description": "A regular hub for section rivalries, open scrimmages, and competitive campus fixtures.",
+      "highlight": "Community play",
+      "image": "/photos/facilities/volleyball-courts.jpg"
+    },
+    {
+      "name": "Tennis Courts",
+      "description": "Dedicated surfaces for singles and doubles training with room for league scheduling.",
+      "highlight": "Precision and endurance",
+      "image": "/photos/facilities/tennis-courts.jpg"
+    },
+    {
+      "name": "Badminton Courts",
+      "description": "Indoor badminton capacity for both social play and competitive ladder matchups.",
+      "highlight": "Indoor racket sport",
+      "image": "/photos/facilities/badminton-courts.jpg"
+    },
+    {
+      "name": "Swimming Pool",
+      "description": "A key training space for swimmers and a high-value recreation facility for the campus.",
+      "highlight": "Aquatic training",
+      "image": "/photos/facilities/swimming-pool.jpg"
+    },
+    {
+      "name": "Indoor Sports Complex",
+      "description": "A flexible indoor hub that supports multiple sports areas, including squash and recreational play.",
+      "highlight": "Multi-sport indoor zone",
+      "image": "/photos/facilities/indoor-sports-complex.jpg"
+    },
+    {
+      "name": "Table Tennis Arena",
+      "description": "Dedicated tables and controlled indoor conditions for league and casual TT sessions.",
+      "highlight": "Quick reflex play",
+      "image": "/photos/facilities/table-tennis-arena.jpg"
+    },
+    {
+      "name": "Gymnasium",
+      "description": "A conditioning base for strength work, recovery routines, and year-round athlete support.",
+      "highlight": "Performance prep",
+      "image": "/photos/facilities/gymnasium.jpg"
+    }
+  ]
+}
